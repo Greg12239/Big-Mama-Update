@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "PLANNING_ONLY",
+  "privacyPrinciples": ["Collect only action-level data needed for business decisions", "Do not include order details or customer personal data", "Honor consent requirements before analytics activation", "Do not add analytics code during this phase"],
+  "events": [
+    {"name": "order_now_open", "trigger": "Order chooser opens", "parameters": ["product_id", "category_id"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Ordering intent", "testProcedure": "Preview-only event contract test"},
+    {"name": "wolt_click", "trigger": "Wolt link activated", "parameters": ["context", "product_id"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Wolt handoff", "testProcedure": "Verify one event per intentional activation"},
+    {"name": "efood_click", "trigger": "efood link activated", "parameters": ["context", "product_id"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "efood handoff", "testProcedure": "Verify one event per intentional activation"},
+    {"name": "directions_click", "trigger": "Directions link activated", "parameters": ["context", "location_id"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Visit intent", "testProcedure": "Verify destination and event deduplication"},
+    {"name": "phone_click", "trigger": "Telephone link activated", "parameters": ["context"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Call intent", "testProcedure": "Verify tel link and one event"},
+    {"name": "review_click", "trigger": "Review link activated", "parameters": ["context", "platform"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Review engagement", "testProcedure": "Verify official destination before activation"},
+    {"name": "menu_category_select", "trigger": "Menu category selected", "parameters": ["category_id"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Menu interest", "testProcedure": "Verify keyboard and pointer paths emit once"},
+    {"name": "location_map_interaction", "trigger": "Map intentionally interacted with", "parameters": ["interaction_type"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Location engagement", "testProcedure": "Exclude passive map loading"},
+    {"name": "contact_click", "trigger": "Contact action activated", "parameters": ["contact_type", "context"], "consentRequirement": "analytics-consent-dependent", "destination": "UNDECIDED", "businessMeaning": "Contact intent", "testProcedure": "Verify event contains no contact value"}
+  ],
+  "searchMeasurementContracts": [
+    {"id": "metric:organic-query", "dimensions": ["query", "country", "device", "date"], "metrics": ["clicks", "impressions", "ctr", "averagePosition"], "source": "Google Search Console", "status": "SETUP_REQUIRED"},
+    {"id": "metric:local-pack", "dimensions": ["query", "gridPoint", "device", "language", "timestamp"], "metrics": ["rankOrPresence", "shareOfLocalVoice"], "source": "authorized Maps collection", "status": "SETUP_REQUIRED"},
+    {"id": "metric:reviews", "dimensions": ["platform", "month", "topic"], "metrics": ["requestsSent", "newReviews", "responseCount", "medianResponseTimeHours"], "source": "approved aggregate operations", "status": "SETUP_REQUIRED"},
+    {"id": "metric:ai-visibility", "dimensions": ["platform", "query", "date"], "metrics": ["brandMentionPresence", "citationPresence", "citedUrl"], "source": "authorized manual or API observation", "status": "SETUP_REQUIRED"},
+    {"id": "metric:web-vitals", "dimensions": ["url", "device", "period"], "metrics": ["lcp", "inp", "cls"], "source": "CrUX or PageSpeed Insights", "status": "SETUP_REQUIRED"}
+  ],
+  "baselinePolicy": {
+    "numericalTargets": null,
+    "baselineReplacementRequiresHumanApproval": true,
+    "labAndFieldDataMustRemainSeparate": true,
+    "tbtMayNotBeRelabeledAsInp": true
+  },
+  "potentialSources": ["Google Search Console", "Google Business Profile performance", "GA4 if approved", "Bing Webmaster Tools", "CrUX", "PageSpeed Insights", "DataForSEO if approved", "hosting logs", "Wolt/efood reporting where accessible"],
+  "externalAccessStatus": "SETUP_REQUIRED",
+  "numericalTargets": null
+}

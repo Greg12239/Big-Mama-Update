@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "HUMAN_APPROVAL_REQUIRED",
+  "previewOnly": true,
+  "searchIndexingRecommendation": {
+    "decisionStatus": "PLANNING_ONLY",
+    "userAgent": "*",
+    "allow": ["/"],
+    "disallow": [],
+    "productionAuthorized": false
+  },
+  "aiSearchAccess": {
+    "decisionStatus": "UNDECIDED",
+    "crawlers": {
+      "OAI-SearchBot": "UNDECIDED",
+      "ChatGPT-User": "UNDECIDED",
+      "PerplexityBot": "UNDECIDED",
+      "ClaudeBot": "UNDECIDED"
+    }
+  },
+  "aiTrainingAccess": {
+    "decisionStatus": "UNDECIDED",
+    "crawlers": {
+      "GPTBot": "UNDECIDED",
+      "Google-Extended": "UNDECIDED",
+      "CCBot": "UNDECIDED",
+      "Bytespider": "UNDECIDED"
+    }
+  },
+  "sitemapUrl": null,
+  "productionOriginStatus": "SETUP_REQUIRED",
+  "llmsTxtDecision": "NOT_AUTHORIZED",
+  "rslDecision": "NOT_AUTHORIZED",
+  "notes": [
+    "Google-Extended policy does not control Google Search indexing.",
+    "AI search access and AI training access are separate decisions.",
+    "No production robots.txt, llms.txt, or licensing file is authorized."
+  ]
+}

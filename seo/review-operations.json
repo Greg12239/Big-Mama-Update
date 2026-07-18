@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "HUMAN_REVIEW_REQUIRED",
+  "observedWebsiteSignals": {
+    "visibleReviewCards": 3,
+    "visibleRatingText": "4.8",
+    "reviewCount": null,
+    "aggregateRatingSchemaEligible": false,
+    "source": "index.html",
+    "verificationStatus": "OBSERVED"
+  },
+  "requestChannels": [
+    {"id": "channel:receipt", "channel": "receipt", "status": "PLANNING_ONLY", "destinationVerified": false},
+    {"id": "channel:packaging", "channel": "packaging insert or label", "status": "PLANNING_ONLY", "destinationVerified": false},
+    {"id": "channel:counter-qr", "channel": "counter QR", "status": "PLANNING_ONLY", "destinationVerified": false},
+    {"id": "channel:staff", "channel": "neutral staff request", "status": "PLANNING_ONLY", "destinationVerified": false},
+    {"id": "channel:post-order", "channel": "approved post-order message", "status": "SETUP_REQUIRED", "destinationVerified": false}
+  ],
+  "qrPlacementPlan": {
+    "status": "SETUP_REQUIRED",
+    "allowedPlacements": ["receipt", "packaging", "counter signage"],
+    "requirements": ["Verified official review destination", "Neutral language", "Human approval", "Scannability test"],
+    "assetGenerationAuthorized": false
+  },
+  "policy": {
+    "allowed": [
+      "Ask all legitimate customers consistently",
+      "Use a neutral request",
+      "Provide a direct platform link after human verification",
+      "Respond manually and factually",
+      "Measure aggregate operations without customer personal data"
+    ],
+    "prohibited": [
+      "Fake or purchased reviews",
+      "Review gating",
+      "Incentives conditional on sentiment",
+      "Employee reviews",
+      "Automated publication of AI responses",
+      "Storage of reviewer personal data without authorization"
+    ]
+  },
+  "workflow": [
+    {"step": 1, "action": "Verify the official review destination", "owner": "business", "automation": "none"},
+    {"step": 2, "action": "Train staff on consistent neutral requests", "owner": "business", "automation": "none"},
+    {"step": 3, "action": "Invite every eligible customer through approved channels", "owner": "business", "automation": "optional approved delivery only"},
+    {"step": 4, "action": "Classify review topics without retaining reviewer identity", "owner": "operations", "automation": "aggregate-only"},
+    {"step": 5, "action": "Route every response draft to human review", "owner": "business", "automation": "draft-only"},
+    {"step": 6, "action": "Record monthly aggregate operational metrics", "owner": "operations", "automation": "isolated reporting"}
+  ],
+  "responseTaxonomy": [
+    {"id": "response:positive-specific", "topic": "positive specific feedback", "humanReviewRequired": true},
+    {"id": "response:positive-general", "topic": "positive general feedback", "humanReviewRequired": true},
+    {"id": "response:service-recovery", "topic": "service or order problem", "humanReviewRequired": true},
+    {"id": "response:food-quality", "topic": "food quality concern", "humanReviewRequired": true},
+    {"id": "response:safety-legal", "topic": "safety, allergy, threat, or legal concern", "humanReviewRequired": true, "escalation": "IMMEDIATE"},
+    {"id": "response:spam", "topic": "spam or policy violation", "humanReviewRequired": true}
+  ],
+  "negativeFeedbackEscalation": {
+    "standardResponseTargetHours": null,
+    "urgentResponseTargetHours": null,
+    "status": "SETUP_REQUIRED",
+    "rules": [
+      "Do not argue or disclose customer information.",
+      "Move order-specific resolution to a private approved channel.",
+      "Escalate allergy, safety, legal, threat, and discrimination claims immediately.",
+      "Do not confirm facts that have not been investigated."
+    ]
+  },
+  "monthlyMetrics": {
+    "requestsSent": null,
+    "newReviews": null,
+    "responseCount": null,
+    "medianResponseTimeHours": null,
+    "topicCounts": null,
+    "rating": null,
+    "reviewCount": null,
+    "status": "SETUP_REQUIRED"
+  },
+  "publicationStatus": "NOT_AUTHORIZED"
+}
